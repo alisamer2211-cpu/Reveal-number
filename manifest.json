@@ -1,0 +1,16 @@
+{
+    "name": "كاشف الأرقام",
+    "short_name": "Caller ID",
+    "start_url": "index.html",
+    "display": "standalone",
+    "background_color": "#0f0c29",
+    "theme_color": "#0f0c29",
+    "orientation": "portrait",
+    "icons": [
+      {
+        "src": "https://cdn-icons-png.flaticon.com/512/3616/3616927.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+}

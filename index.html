@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>القرصان كاشف الأرقام (Ali Samer)</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Background Elements -->
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+
+        <!-- VIEW: HOME -->
+        <section id="view-home" class="view active">
+            <header class="app-header">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <!-- Pirate Skull Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2c-4 0-8 3-8 8 0 4 3 7 7 7 4 0 7-3 7-7 0-5-4-8-8-8z" />
+                            <path d="M7 10h10" />
+                            <path d="M9 15l-2 2" />
+                            <path d="M15 15l2 2" />
+                            <path d="M12 22v-5" />
+                            <line x1="4" y1="22" x2="20" y2="22" />
+                        </svg>
+                    </div>
+                    <h1>القــرصـان</h1>
+                    <p class="dev-by">&lt; Ali Samer &gt;</p>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="search-box-container">
+                    <div class="search-input-wrapper">
+                        <input type="tel" id="search-input" placeholder="أدخل رقم الهاتف..." inputmode="numeric">
+                        <button id="search-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-searches">
+                    <h3>آخـر عمليات البحث</h3>
+                    <ul id="history-list">
+                        <!-- History items injected here -->
+                        <li class="empty-state">لا يوجد بحث سابق</li>
+                    </ul>
+                </div>
+            </main>
+        </section>
+
+        <!-- VIEW: LOADING -->
+        <section id="view-loading" class="view">
+            <div class="loader">
+                <div class="scanner"></div>
+                <p>جاري البحث في القاعدة...</p>
+            </div>
+        </section>
+
+        <!-- VIEW: RESULT -->
+        <section id="view-result" class="view">
+            <header class="result-header">
+                <button class="back-btn" id="back-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <span>نتيجة البحث</span>
+            </header>
+
+            <main class="result-card">
+                <div class="identity-profile">
+                    <div class="avatar-large" id="res-avatar">?</div>
+                    <h2 id="res-name">جاري التحميل...</h2>
+                    <p id="res-number">05X XXX XXXX</p>
+                    <div class="tags" id="res-tags">
+                        <!-- Tags will go here -->
+                    </div>
+                </div>
+
+                <div class="reputation-meter">
+                    <div class="meter-label">
+                        <span>خطير</span>
+                        <span>آمن</span>
+                    </div>
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="res-meter" style="width: 50%"></div>
+                    </div>
+                    <p id="res-status-text" class="status-neutral">غير معروف</p>
+                </div>
+
+                <div class="action-grid">
+                    <a href="#" id="act-call" class="action-btn call">
+                        <div class="icon">📞</div>
+                        <span>اتصال</span>
+                    </a>
+                    <a href="#" id="act-whatsapp" class="action-btn whatsapp" target="_blank">
+                        <div class="icon">💬</div>
+                        <span>واتساب</span>
+                    </a>
+                    <button id="act-report" class="action-btn report">
+                        <div class="icon">⚠️</div>
+                        <span>إبلاغ</span>
+                    </button>
+                    <button id="act-save" class="action-btn save">
+                        <div class="icon">💾</div>
+                        <span>حفظ</span>
+                    </button>
+                </div>
+            </main>
+        </section>
+
+        <!-- Floating Action Button -->
+        <button id="fab-add" class="fab-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+
+        <!-- MODAL: ADD NUMBER -->
+        <div id="add-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>إضافة رقم جديد</h2>
+                <input type="tel" id="new-num" placeholder="رقم الهاتف (05...)" class="modal-input">
+                <input type="text" id="new-name" placeholder="الاسم الصحيح" class="modal-input">
+                <div class="modal-actions">
+                    <button id="btn-cancel-add" class="modal-btn cancel">إلغاء</button>
+                    <button id="btn-confirm-add" class="modal-btn confirm">حفظ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">تم الحفظ بنجاح</div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
